@@ -11,3 +11,8 @@ test_report_exit() {
 	exit 0
 }
 
+# Scripts for "sh -c", to be used with timeout. The same driver name can be
+# registered on several buses, so the glob may match more than one path.
+BOOTRR_DRIVER_PRESENT='for d in /sys/bus/*/drivers/"$1"; do [ -d "$d" ] && exit 0; done; exit 1'
+BOOTRR_DEVICE_PRESENT='for d in /sys/bus/*/drivers/"$1"/"$2"; do [ -L "$d" ] && exit 0; done; exit 1'
+
