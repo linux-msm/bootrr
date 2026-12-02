@@ -1,0 +1,1104 @@
+#!/bin/sh
+
+assert_cpuidle_enabled cpuidle-enabled 17
+assert_driver_present coresight-cti-driver-present coresight-cti
+assert_device_present cti0-probed coresight-cti 11193000.cti
+assert_device_present cti1-probed coresight-cti 111ab000.cti
+
+assert_driver_present coresight-dynamic-funnel-driver-present coresight-dynamic-funnel
+assert_device_present funnel0-probed coresight-dynamic-funnel 11189000.funnel
+assert_device_present funnel1-probed coresight-dynamic-funnel 11c04000.funnel
+assert_device_present funnel2-probed coresight-dynamic-funnel 10041000.funnel
+assert_device_present funnel3-probed coresight-dynamic-funnel 12080000.funnel
+assert_device_present funnel4-probed coresight-dynamic-funnel 1d021000.funnel
+assert_device_present funnel5-probed coresight-dynamic-funnel 1d081000.funnel
+assert_device_present funnel6-probed coresight-dynamic-funnel 1d121000.funnel
+assert_device_present funnel7-probed coresight-dynamic-funnel 1d181000.funnel
+assert_device_present funnel8-probed coresight-dynamic-funnel 1d221000.funnel
+assert_device_present funnel9-probed coresight-dynamic-funnel 1d281000.funnel
+
+assert_driver_present coresight-dynamic-replicator-driver-present coresight-dynamic-replicator
+assert_device_present replicator-probed coresight-dynamic-replicator 11c06000.replicator
+assert_device_present replicator1-probed coresight-dynamic-replicator 10046000.replicator
+assert_device_present replicator2-probed coresight-dynamic-replicator 1004e000.replicator
+assert_device_present replicator3-probed coresight-dynamic-replicator 1d090000.replicator
+assert_device_present replicator4-probed coresight-dynamic-replicator 1d0a0000.replicator
+assert_device_present replicator5-probed coresight-dynamic-replicator 1d0b0000.replicator
+assert_device_present replicator6-probed coresight-dynamic-replicator 1d0c0000.replicator
+assert_device_present replicator7-probed coresight-dynamic-replicator 1d0d0000.replicator
+assert_device_present replicator8-probed coresight-dynamic-replicator 1d0e0000.replicator
+assert_device_present replicator9-probed coresight-dynamic-replicator 1d190000.replicator
+assert_device_present replicator10-probed coresight-dynamic-replicator 1d1a0000.replicator
+assert_device_present replicator11-probed coresight-dynamic-replicator 1d1b0000.replicator
+assert_device_present replicator12-probed coresight-dynamic-replicator 1d1c0000.replicator
+assert_device_present replicator13-probed coresight-dynamic-replicator 1d1d0000.replicator
+assert_device_present replicator14-probed coresight-dynamic-replicator 1d1e0000.replicator
+assert_device_present replicator15-probed coresight-dynamic-replicator 1d290000.replicator
+assert_device_present replicator16-probed coresight-dynamic-replicator 1d2a0000.replicator
+assert_device_present replicator17-probed coresight-dynamic-replicator 1d2b0000.replicator
+assert_device_present replicator18-probed coresight-dynamic-replicator 1d2c0000.replicator
+assert_device_present replicator19-probed coresight-dynamic-replicator 1d2d0000.replicator
+assert_device_present replicator20-probed coresight-dynamic-replicator 1d2e0000.replicator
+
+assert_driver_present coresight-etm4x-driver-present coresight-etm4x
+assert_device_present etm0-probed coresight-etm4x etm-0
+assert_device_present etm1-probed coresight-etm4x etm-1
+assert_device_present etm10-probed coresight-etm4x etm-10
+assert_device_present etm11-probed coresight-etm4x etm-11
+assert_device_present etm12-probed coresight-etm4x etm-12
+assert_device_present etm13-probed coresight-etm4x etm-13
+assert_device_present etm14-probed coresight-etm4x etm-14
+assert_device_present etm15-probed coresight-etm4x etm-15
+assert_device_present etm16-probed coresight-etm4x etm-16
+assert_device_present etm17-probed coresight-etm4x etm-17
+assert_device_present etm2-probed coresight-etm4x etm-2
+assert_device_present etm3-probed coresight-etm4x etm-3
+assert_device_present etm4-probed coresight-etm4x etm-4
+assert_device_present etm5-probed coresight-etm4x etm-5
+assert_device_present etm6-probed coresight-etm4x etm-6
+assert_device_present etm7-probed coresight-etm4x etm-7
+assert_device_present etm8-probed coresight-etm4x etm-8
+assert_device_present etm9-probed coresight-etm4x etm-9
+
+assert_driver_present coresight-stm-driver-present coresight-stm
+assert_device_present stm-probed coresight-stm 10002000.stm
+
+assert_driver_present coresight-tmc-driver-present coresight-tmc
+assert_device_present tmc-probed coresight-tmc 11c05000.tmc
+assert_device_present tmc1-probed coresight-tmc 10048000.tmc
+assert_device_present tmc2-probed coresight-tmc 1004f000.tmc
+assert_device_present tmc3-probed coresight-tmc 1d029000.tmc
+assert_device_present tmc4-probed coresight-tmc 1d129000.tmc
+assert_device_present tmc5-probed coresight-tmc 1d229000.tmc
+
+assert_driver_present qcom-apm-driver-present qcom-apm
+assert_device_present q6apm-service-probed qcom-apm gprsvc:service:2:1
+
+assert_driver_present qcom-prm-driver-present qcom-prm
+assert_device_present q6prm-service-probed qcom-prm gprsvc:service:2:2
+
+assert_driver_present aux_bridge.aux_bridge-driver-present aux_bridge.aux_bridge
+assert_device_present aux-bridge0-probed aux_bridge.aux_bridge aux_bridge.aux_bridge.0
+assert_device_present aux-bridge1-probed aux_bridge.aux_bridge aux_bridge.aux_bridge.1
+assert_device_present aux-bridge2-probed aux_bridge.aux_bridge aux_bridge.aux_bridge.2
+
+assert_driver_present aux_hpd_bridge.aux_hpd_bridge-driver-present aux_hpd_bridge.aux_hpd_bridge
+assert_device_present dp-hpd-bridge1-probed aux_hpd_bridge.aux_hpd_bridge aux_hpd_bridge.dp_hpd_bridge.1
+assert_device_present dp-hpd-bridge0-probed aux_hpd_bridge.aux_hpd_bridge aux_hpd_bridge.dp_hpd_bridge.0
+
+assert_driver_present pmic_glink_altmode.pmic_glink_altmode-driver-present pmic_glink_altmode.pmic_glink_altmode
+assert_device_present pmic-glink-altmode-probed pmic_glink_altmode.pmic_glink_altmode pmic_glink.altmode.0
+
+assert_driver_present qcom_battmgr.pmic_glink_power_supply-driver-present qcom_battmgr.pmic_glink_power_supply
+assert_device_present pmic-glink-power-supply-probed qcom_battmgr.pmic_glink_power_supply pmic_glink.power-supply.0
+
+assert_driver_present qcom_pd_mapper.qcom-pdm-mapper-driver-present qcom_pd_mapper.qcom-pdm-mapper
+assert_device_present pd-mapper1-probed qcom_pd_mapper.qcom-pdm-mapper qcom_common.pd-mapper.1
+assert_device_present pd-mapper2-probed qcom_pd_mapper.qcom-pdm-mapper qcom_common.pd-mapper.2
+assert_device_present pd-mapper0-probed qcom_pd_mapper.qcom-pdm-mapper qcom_common.pd-mapper.0
+
+assert_driver_present qcom_qseecom_uefisecapp-driver-present qcom_qseecom_uefisecapp
+assert_device_present uefisecapp-probed qcom_qseecom_uefisecapp qcom_qseecom.uefisecapp.0
+
+assert_driver_present ucsi_glink.pmic_glink_ucsi-driver-present ucsi_glink.pmic_glink_ucsi
+assert_device_present pmic-glink-ucsi-probed ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0
+
+assert_driver_present samsung_atana33xc20-driver-present samsung_atana33xc20
+assert_device_present dp-panel-probed samsung_atana33xc20 aux-af6c000.displayport-controller
+
+assert_driver_present faux_driver-driver-present faux_driver
+assert_device_present reg-dummy-probed faux_driver reg-dummy
+assert_device_present regulatory-probed faux_driver regulatory
+assert_device_present snd-soc-dummy-probed faux_driver snd-soc-dummy
+
+assert_driver_present genpd_provider-driver-present genpd_provider
+assert_device_present power-domain-cpu11-probed genpd_provider power-domain-cpu11
+assert_device_present gcc_usb30_prim_gdsc-probed genpd_provider gcc_usb30_prim_gdsc
+assert_device_present gcc_usb_1_phy_gdsc-probed genpd_provider gcc_usb_1_phy_gdsc
+assert_device_present gcc_pcie_4_phy_gdsc-probed genpd_provider gcc_pcie_4_phy_gdsc
+assert_device_present gpu_cc_cx_gdsc-probed genpd_provider gpu_cc_cx_gdsc
+assert_device_present video_cc_mvs1_gdsc-probed genpd_provider video_cc_mvs1_gdsc
+assert_device_present power-domain-cpu8-probed genpd_provider power-domain-cpu8
+assert_device_present gcc_pcie_3b_gdsc-probed genpd_provider gcc_pcie_3b_gdsc
+assert_device_present mx_ao-probed genpd_provider mx_ao
+assert_device_present power-domain-cpu-cluster1-probed genpd_provider power-domain-cpu-cluster1
+assert_device_present cam_cc_bps_gdsc-probed genpd_provider cam_cc_bps_gdsc
+assert_device_present power-domain-cpu6-probed genpd_provider power-domain-cpu6
+assert_device_present video_cc_mvs0c_gdsc-probed genpd_provider video_cc_mvs0c_gdsc
+assert_device_present video_cc_mvs0_gdsc-probed genpd_provider video_cc_mvs0_gdsc
+assert_device_present gcc_pcie_1_tunnel_gdsc-probed genpd_provider gcc_pcie_1_tunnel_gdsc
+assert_device_present gcc_usb30_sec_gdsc-probed genpd_provider gcc_usb30_sec_gdsc
+assert_device_present eva_cc_mvs0_gdsc-probed genpd_provider eva_cc_mvs0_gdsc
+assert_device_present gcc_pcie_3a_gdsc-probed genpd_provider gcc_pcie_3a_gdsc
+assert_device_present gcc_usb_2_phy_gdsc-probed genpd_provider gcc_usb_2_phy_gdsc
+assert_device_present gcc_pcie_6_gdsc-probed genpd_provider gcc_pcie_6_gdsc
+assert_device_present gcc_pcie_5_phy_gdsc-probed genpd_provider gcc_pcie_5_phy_gdsc
+assert_device_present power-domain-cpu16-probed genpd_provider power-domain-cpu16
+assert_device_present power-domain-cpu4-probed genpd_provider power-domain-cpu4
+assert_device_present gcc_usb4_2_gdsc-probed genpd_provider gcc_usb4_2_gdsc
+assert_device_present mss-probed genpd_provider mss
+assert_device_present gfx-probed genpd_provider gfx
+assert_device_present nsp2-probed genpd_provider nsp2
+assert_device_present power-domain-cpu14-probed genpd_provider power-domain-cpu14
+assert_device_present power-domain-cpu2-probed genpd_provider power-domain-cpu2
+assert_device_present cam_cc_ife_1_gdsc-probed genpd_provider cam_cc_ife_1_gdsc
+assert_device_present gcc_pcie_5_gdsc-probed genpd_provider gcc_pcie_5_gdsc
+assert_device_present mxc_ao-probed genpd_provider mxc_ao
+assert_device_present gcc_usb3_mp_ss0_phy_gdsc-probed genpd_provider gcc_usb3_mp_ss0_phy_gdsc
+assert_device_present gcc_usb4_1_gdsc-probed genpd_provider gcc_usb4_1_gdsc
+assert_device_present power-domain-cpu12-probed genpd_provider power-domain-cpu12
+assert_device_present power-domain-cpu0-probed genpd_provider power-domain-cpu0
+assert_device_present gcc_pcie_6_phy_gdsc-probed genpd_provider gcc_pcie_6_phy_gdsc
+assert_device_present gcc_ufs_phy_gdsc-probed genpd_provider gcc_ufs_phy_gdsc
+assert_device_present disp_cc_mdss_core_gdsc-probed genpd_provider disp_cc_mdss_core_gdsc
+assert_device_present mxc-probed genpd_provider mxc
+assert_device_present mmcx_ao-probed genpd_provider mmcx_ao
+assert_device_present power-domain-cpu9-probed genpd_provider power-domain-cpu9
+assert_device_present cam_cc_ife_0_gdsc-probed genpd_provider cam_cc_ife_0_gdsc
+assert_device_present power-domain-cpu10-probed genpd_provider power-domain-cpu10
+assert_device_present cx_ao-probed genpd_provider cx_ao
+assert_device_present gcc_pcie_4_gdsc-probed genpd_provider gcc_pcie_4_gdsc
+assert_device_present lmx-probed genpd_provider lmx
+assert_device_present gcc_usb4_0_gdsc-probed genpd_provider gcc_usb4_0_gdsc
+assert_device_present gcc_usb20_prim_gdsc-probed genpd_provider gcc_usb20_prim_gdsc
+assert_device_present power-domain-cpu-cluster2-probed genpd_provider power-domain-cpu-cluster2
+assert_device_present gcc_pcie_3a_phy_gdsc-probed genpd_provider gcc_pcie_3a_phy_gdsc
+assert_device_present mx-probed genpd_provider mx
+assert_device_present power-domain-cpu7-probed genpd_provider power-domain-cpu7
+assert_device_present nsp-probed genpd_provider nsp
+assert_device_present gcc_usb30_tert_gdsc-probed genpd_provider gcc_usb30_tert_gdsc
+assert_device_present eva_cc_mvs0c_gdsc-probed genpd_provider eva_cc_mvs0c_gdsc
+assert_device_present power-domain-system-probed genpd_provider power-domain-system
+assert_device_present gcc_usb3_mp_ss1_phy_gdsc-probed genpd_provider gcc_usb3_mp_ss1_phy_gdsc
+assert_device_present disp_cc_mdss_core_int2_gdsc-probed genpd_provider disp_cc_mdss_core_int2_gdsc
+assert_device_present gcc_pcie_2_tunnel_gdsc-probed genpd_provider gcc_pcie_2_tunnel_gdsc
+assert_device_present power-domain-cpu-cluster0-probed genpd_provider power-domain-cpu-cluster0
+assert_device_present power-domain-cpu17-probed genpd_provider power-domain-cpu17
+assert_device_present gx_clkctl_gx_gdsc-probed genpd_provider gx_clkctl_gx_gdsc
+assert_device_present power-domain-cpu5-probed genpd_provider power-domain-cpu5
+assert_device_present cam_cc_ipe_0_gdsc-probed genpd_provider cam_cc_ipe_0_gdsc
+assert_device_present gcc_pcie_0_tunnel_gdsc-probed genpd_provider gcc_pcie_0_tunnel_gdsc
+assert_device_present power-domain-cpu15-probed genpd_provider power-domain-cpu15
+assert_device_present gcc_usb_0_phy_gdsc-probed genpd_provider gcc_usb_0_phy_gdsc
+assert_device_present power-domain-cpu3-probed genpd_provider power-domain-cpu3
+assert_device_present gcc_pcie_3b_phy_gdsc-probed genpd_provider gcc_pcie_3b_phy_gdsc
+assert_device_present ebi-probed genpd_provider ebi
+assert_device_present mmcx-probed genpd_provider mmcx
+assert_device_present gmxc-probed genpd_provider gmxc
+assert_device_present lcx-probed genpd_provider lcx
+assert_device_present gcc_usb30_mp_gdsc-probed genpd_provider gcc_usb30_mp_gdsc
+assert_device_present cam_cc_titan_top_gdsc-probed genpd_provider cam_cc_titan_top_gdsc
+assert_device_present cx-probed genpd_provider cx
+assert_device_present power-domain-cpu13-probed genpd_provider power-domain-cpu13
+assert_device_present power-domain-cpu1-probed genpd_provider power-domain-cpu1
+assert_device_present PDP0_0-probed genpd_provider PDP0_0
+assert_device_present PDP1_1-probed genpd_provider PDP1_1
+assert_device_present PDP2_2-probed genpd_provider PDP2_2
+
+assert_driver_present gpio_stub_drv-driver-present gpio_stub_drv
+
+assert_driver_present hid-generic-driver-present hid-generic
+assert_device_present hid-app-probed hid-generic 0018:0B05:4543.0001
+
+assert_driver_present hid-multitouch-driver-present hid-multitouch
+assert_device_present touchpad-probed hid-multitouch 0018:2808:0250.0003
+
+assert_driver_present asus-driver-present asus
+assert_device_present keyboard-hid-probed asus 0018:0B05:4B42.0002
+
+assert_driver_present i2c_hid_of-driver-present i2c_hid_of
+assert_device_present touchpad-controller-probed i2c_hid_of 0-0015
+assert_device_present hid-app-controller-probed i2c_hid_of 10-0017
+assert_device_present keyboard-probed i2c_hid_of 19-0015
+
+assert_driver_present ptn3222-driver-present ptn3222
+assert_device_present ptn3222-retimer1-probed ptn3222 5-0043
+assert_device_present ptn3222-retimer0-probed ptn3222 5-004f
+
+assert_driver_present asus-glymur-ec-driver-present asus-glymur-ec
+assert_device_present ec-probed asus-glymur-ec 20-0076
+
+assert_driver_present dummy-driver-present dummy
+assert_device_present ec-dummy-probed dummy 20-005b
+
+assert_driver_present qcom_mhi_qrtr-driver-present qcom_mhi_qrtr
+assert_device_present mhi0-ipcr-probed qcom_mhi_qrtr mhi0_IPCR
+
+assert_driver_present 8250_pericom-driver-present 8250_pericom
+
+assert_driver_present ath12k_wifi7_pci-driver-present ath12k_wifi7_pci
+assert_device_present ath12k-wifi-probed ath12k_wifi7_pci 0004:01:00.0
+
+assert_driver_present nvme-driver-present nvme
+assert_device_present nvme-probed nvme 0007:01:00.0
+
+assert_driver_present pcieport-driver-present pcieport
+assert_device_present pcie4-root-port-probed pcieport 0004:00:00.0
+assert_device_present pcie3b-root-port-probed pcieport 0007:00:00.0
+
+assert_driver_present serial-driver-present serial
+
+assert_driver_present virtio-pci-driver-present virtio-pci
+
+assert_driver_present aer-driver-present aer
+assert_device_present pcie4-aer-probed aer 0004:00:00.0:pcie002
+assert_device_present pcie3b-aer-probed aer 0007:00:00.0:pcie002
+
+assert_driver_present pcie_bwctrl-driver-present pcie_bwctrl
+
+assert_driver_present pcie_pme-driver-present pcie_pme
+assert_device_present pcie4-pme-probed pcie_pme 0004:00:00.0:pcie001
+assert_device_present pcie3b-pme-probed pcie_pme 0007:00:00.0:pcie001
+
+assert_driver_present pciehp-driver-present pciehp
+assert_device_present pcie4-hotplug-probed pciehp 0004:00:00.0:pcie004
+
+assert_driver_present acpi-fan-driver-present acpi-fan
+
+assert_driver_present acpi-ged-driver-present acpi-ged
+
+assert_driver_present acpi-hardware-error-device-driver-present acpi-hardware-error-device
+
+assert_driver_present acpi-thermal-driver-present acpi-thermal
+
+assert_driver_present adreno-driver-present adreno
+assert_device_present gpu-probed adreno 3d00000.gpu
+
+assert_driver_present adreno_gmu-driver-present adreno_gmu
+assert_device_present gmu-probed adreno_gmu 3d6c000.gmu
+
+assert_driver_present alarmtimer-driver-present alarmtimer
+
+assert_driver_present apss-ipq5424-clk-driver-present apss-ipq5424-clk
+
+assert_driver_present arch-timer-mmio-driver-present arch-timer-mmio
+assert_device_present arch-timer-probed arch-timer-mmio 17810000.timer
+
+assert_driver_present ARM-CCI-driver-present ARM-CCI
+
+assert_driver_present arm-psci-driver-present arm-psci
+assert_device_present psci-probed arm-psci psci
+
+assert_driver_present arm-scmi-driver-present arm-scmi
+assert_device_present arm-scmi.0.auto-probed arm-scmi arm-scmi.0.auto
+assert_device_present arm-scmi.1.auto-probed arm-scmi arm-scmi.1.auto
+
+assert_driver_present arm-smmu-driver-present arm-smmu
+assert_device_present gpu-iommu-probed arm-smmu 3da0000.iommu
+assert_device_present apps-iommu-probed arm-smmu 15000000.iommu
+
+assert_driver_present arm-smmu-v3-driver-present arm-smmu-v3
+assert_device_present pcie-smmu-probed arm-smmu-v3 15480000.iommu
+
+assert_driver_present armv8-pmu-driver-present armv8-pmu
+assert_device_present armv8-pmu-probed armv8-pmu pmu
+
+assert_driver_present bam-dma-engine-driver-present bam-dma-engine
+assert_device_present bam-dma-probed bam-dma-engine 1dc4000.dma-controller
+
+assert_driver_present basic-mmio-gpio-driver-present basic-mmio-gpio
+
+assert_driver_present bcm_voter-driver-present bcm_voter
+assert_device_present bcm-voter-probed bcm_voter 18900000.rsc:bcm-voter
+
+assert_driver_present camcc-glymur-driver-present camcc-glymur
+assert_device_present camcc-clock-controller-probed camcc-glymur ade0000.clock-controller
+
+assert_driver_present clk-rpmh-driver-present clk-rpmh
+assert_device_present rpmh-clock-controller-probed clk-rpmh 18900000.rsc:clock-controller
+
+assert_driver_present cmd-db-driver-present cmd-db
+assert_device_present cmd-db-probed cmd-db 81c60000.aop-cmd-db
+
+assert_driver_present coresight-funnel-driver-present coresight-funnel
+
+assert_driver_present coresight-replicator-driver-present coresight-replicator
+
+assert_driver_present coresight-stm-platform-driver-present coresight-stm-platform
+
+assert_driver_present coresight-tmc-platform-driver-present coresight-tmc-platform
+
+assert_driver_present dispcc-glymur-driver-present dispcc-glymur
+assert_device_present dispcc-clock-controller-probed dispcc-glymur af00000.clock-controller
+
+assert_driver_present display-connector-driver-present display-connector
+assert_device_present hdmi-connector-probed display-connector hdmi-connector
+
+assert_driver_present dw-apb-uart-driver-present dw-apb-uart
+
+assert_driver_present dwc3-driver-present dwc3
+
+assert_driver_present dwc3-qcom-driver-present dwc3-qcom
+assert_device_present usb1-controller-probed dwc3-qcom a800000.usb
+assert_device_present usb-mp-controller-probed dwc3-qcom a400000.usb
+assert_device_present usb0-controller-probed dwc3-qcom a600000.usb
+
+assert_driver_present efi-framebuffer-driver-present efi-framebuffer
+
+assert_driver_present eliza-tlmm-driver-present eliza-tlmm
+
+assert_driver_present evacc-glymur-driver-present evacc-glymur
+assert_device_present evacc-clock-controller-probed evacc-glymur abf0000.clock-controller
+
+assert_driver_present fsl-16550-uart-driver-present fsl-16550-uart
+
+assert_driver_present fsl-lpuart-driver-present fsl-lpuart
+
+assert_driver_present gated-fixed-clk-driver-present gated-fixed-clk
+
+assert_driver_present gcc-eliza-driver-present gcc-eliza
+
+assert_driver_present gcc-glymur-driver-present gcc-glymur
+assert_device_present gcc-clock-controller-probed gcc-glymur 100000.clock-controller
+
+assert_driver_present gcc-ipq5332-driver-present gcc-ipq5332
+
+assert_driver_present gcc-kaanapali-driver-present gcc-kaanapali
+
+assert_driver_present gcc-milos-driver-present gcc-milos
+
+assert_driver_present gcc-msm8916-driver-present gcc-msm8916
+
+assert_driver_present gcc-msm8953-driver-present gcc-msm8953
+
+assert_driver_present gcc-msm8994-driver-present gcc-msm8994
+
+assert_driver_present gcc-msm8996-driver-present gcc-msm8996
+
+assert_driver_present gcc-msm8998-driver-present gcc-msm8998
+
+assert_driver_present gcc-qcm2290-driver-present gcc-qcm2290
+
+assert_driver_present gcc-qcs404-driver-present gcc-qcs404
+
+assert_driver_present gcc-qcs615-driver-present gcc-qcs615
+
+assert_driver_present gcc-qcs8300-driver-present gcc-qcs8300
+
+assert_driver_present gcc-qdu1000-driver-present gcc-qdu1000
+
+assert_driver_present gcc-sc7180-driver-present gcc-sc7180
+
+assert_driver_present gcc-sc7280-driver-present gcc-sc7280
+
+assert_driver_present gcc-sc8180x-driver-present gcc-sc8180x
+
+assert_driver_present gcc-sc8280xp-driver-present gcc-sc8280xp
+
+assert_driver_present gcc-sdm845-driver-present gcc-sdm845
+
+assert_driver_present gcc-sdx75-driver-present gcc-sdx75
+
+assert_driver_present gcc-sm4450-driver-present gcc-sm4450
+
+assert_driver_present gcc-sm6350-driver-present gcc-sm6350
+
+assert_driver_present gcc-sm8150-driver-present gcc-sm8150
+
+assert_driver_present gcc-sm8250-driver-present gcc-sm8250
+
+assert_driver_present gcc-sm8450-driver-present gcc-sm8450
+
+assert_driver_present gcc-sm8550-driver-present gcc-sm8550
+
+assert_driver_present gcc-sm8650-driver-present gcc-sm8650
+
+assert_driver_present gcc-sm8750-driver-present gcc-sm8750
+
+assert_driver_present gcc-x1e80100-driver-present gcc-x1e80100
+
+assert_driver_present geni_i2c-driver-present geni_i2c
+assert_device_present geni-i2c5-probed geni_i2c b94000.i2c
+assert_device_present geni-i2c8-probed geni_i2c a80000.i2c
+assert_device_present geni-i2c0-probed geni_i2c b80000.i2c
+assert_device_present geni-i2c19-probed geni_i2c 88c000.i2c
+assert_device_present geni-i2c9-probed geni_i2c a84000.i2c
+assert_device_present geni-i2c10-probed geni_i2c a88000.i2c
+
+assert_driver_present geni_se_qup-driver-present geni_se_qup
+assert_device_present geniqup1-probed geni_se_qup ac0000.geniqup
+assert_device_present geniqup0-probed geni_se_qup bc0000.geniqup
+assert_device_present geniqup2-probed geni_se_qup 8c0000.geniqup
+
+assert_driver_present "GICv5 IWB-driver-present" "GICv5 IWB"
+
+assert_driver_present glymur-tlmm-driver-present glymur-tlmm
+assert_device_present tlmm-probed glymur-tlmm f100000.pinctrl
+
+assert_driver_present gpi-driver-present gpi
+assert_device_present gpi-dma0-probed gpi a00000.dma-controller
+assert_device_present gpi-dma1-probed gpi b00000.dma-controller
+assert_device_present gpi-dma2-probed gpi 800000.dma-controller
+
+assert_driver_present gpio-clk-driver-present gpio-clk
+
+assert_driver_present gpio-keys-driver-present gpio-keys
+assert_device_present gpio-keys-probed gpio-keys gpio-keys
+
+assert_driver_present gpucc-glymur-driver-present gpucc-glymur
+assert_device_present gpucc-clock-controller-probed gpucc-glymur 3d90000.clock-controller
+
+assert_driver_present gtdt-arm-mmio-timer-driver-present gtdt-arm-mmio-timer
+
+assert_driver_present gxclkctl-kaanapali-driver-present gxclkctl-kaanapali
+assert_device_present gxclkctl-clock-controller-probed gxclkctl-kaanapali 3d64000.clock-controller
+
+assert_driver_present hawi-tlmm-driver-present hawi-tlmm
+
+assert_driver_present hci_bcm-driver-present hci_bcm
+
+assert_driver_present hdmi-audio-codec-driver-present hdmi-audio-codec
+assert_device_present hdmi-audio-codec4-probed hdmi-audio-codec hdmi-audio-codec.4.auto
+assert_device_present hdmi-audio-codec3-probed hdmi-audio-codec hdmi-audio-codec.3.auto
+assert_device_present hdmi-audio-codec5-probed hdmi-audio-codec hdmi-audio-codec.5.auto
+
+assert_driver_present hdmi_msm-driver-present hdmi_msm
+
+assert_driver_present hisi_cpa_pmu-driver-present hisi_cpa_pmu
+
+assert_driver_present hisi_ddrc_pmu-driver-present hisi_ddrc_pmu
+
+assert_driver_present hisi_hha_pmu-driver-present hisi_hha_pmu
+
+assert_driver_present hisi_l3c_pmu-driver-present hisi_l3c_pmu
+
+assert_driver_present hisi_mn_pmu-driver-present hisi_mn_pmu
+
+assert_driver_present hisi_noc_pmu-driver-present hisi_noc_pmu
+
+assert_driver_present hisi_pa_pmu-driver-present hisi_pa_pmu
+
+assert_driver_present hisi-pcie-almost-ecam-driver-present hisi-pcie-almost-ecam
+
+assert_driver_present hisi_sllc_pmu-driver-present hisi_sllc_pmu
+
+assert_driver_present hisi_uc_pmu-driver-present hisi_uc_pmu
+
+assert_driver_present ipq5018-tlmm-driver-present ipq5018-tlmm
+
+assert_driver_present ipq5210-tlmm-driver-present ipq5210-tlmm
+
+assert_driver_present ipq5332-tlmm-driver-present ipq5332-tlmm
+
+assert_driver_present ipq5424-tlmm-driver-present ipq5424-tlmm
+
+assert_driver_present ipq6018-pinctrl-driver-present ipq6018-pinctrl
+
+assert_driver_present ipq8074-pinctrl-driver-present ipq8074-pinctrl
+
+assert_driver_present ipq9574-tlmm-driver-present ipq9574-tlmm
+
+assert_driver_present ipq9650-tlmm-driver-present ipq9650-tlmm
+
+assert_driver_present kaanapali-tlmm-driver-present kaanapali-tlmm
+
+assert_driver_present kirin-pcie-driver-present kirin-pcie
+
+assert_driver_present leds-gpio-driver-present leds-gpio
+assert_device_present leds-probed leds-gpio leds
+
+assert_driver_present lpasscc-glymur-driver-present lpasscc-glymur
+assert_device_present lpass-audiocc-probed lpasscc-glymur 6a94000.clock-controller
+assert_device_present lpasscc-probed lpasscc-glymur 7680000.clock-controller
+
+assert_driver_present max77620-gpio-driver-present max77620-gpio
+
+assert_driver_present max77620-pinctrl-driver-present max77620-pinctrl
+
+assert_driver_present max77686-rtc-driver-present max77686-rtc
+
+assert_driver_present mdp4-driver-present mdp4
+
+assert_driver_present milos-tlmm-driver-present milos-tlmm
+
+assert_driver_present msm8916-pinctrl-driver-present msm8916-pinctrl
+
+assert_driver_present msm8953-pinctrl-driver-present msm8953-pinctrl
+
+assert_driver_present msm8976-pinctrl-driver-present msm8976-pinctrl
+
+assert_driver_present msm8994-pinctrl-driver-present msm8994-pinctrl
+
+assert_driver_present msm8996-pinctrl-driver-present msm8996-pinctrl
+
+assert_driver_present msm8998-pinctrl-driver-present msm8998-pinctrl
+
+assert_driver_present msm-dp-display-driver-present msm-dp-display
+assert_device_present dp3-probed msm-dp-display af6c000.displayport-controller
+assert_device_present dp1-probed msm-dp-display af5c000.displayport-controller
+assert_device_present dp0-probed msm-dp-display af54000.displayport-controller
+assert_device_present dp2-probed msm-dp-display af64000.displayport-controller
+
+assert_driver_present msm_dpu-driver-present msm_dpu
+assert_device_present dpu-probed msm_dpu ae01000.display-controller
+
+assert_driver_present msm_dsi-driver-present msm_dsi
+
+assert_driver_present msm_dsi_phy-driver-present msm_dsi_phy
+
+assert_driver_present msm_hdmi_phy-driver-present msm_hdmi_phy
+
+assert_driver_present msm_mdp-driver-present msm_mdp
+
+assert_driver_present msm-mdss-driver-present msm-mdss
+assert_device_present mdss-probed msm-mdss ae00000.display-subsystem
+
+assert_driver_present msm-restart-driver-present msm-restart
+
+assert_driver_present msm_serial-driver-present msm_serial
+
+assert_driver_present mt6358-regulator-driver-present mt6358-regulator
+
+assert_driver_present mt6397-driver-present mt6397
+
+assert_driver_present mv_xor_v2-driver-present mv_xor_v2
+
+assert_driver_present nord-tlmm-driver-present nord-tlmm
+
+assert_driver_present ocmem-driver-present ocmem
+
+assert_driver_present of_fixed_clk-driver-present of_fixed_clk
+
+assert_driver_present of_fixed_factor_clk-driver-present of_fixed_factor_clk
+
+assert_driver_present of_serial-driver-present of_serial
+
+assert_driver_present pci-host-generic-driver-present pci-host-generic
+
+assert_driver_present pci-pwrctrl-slot-driver-present pci-pwrctrl-slot
+assert_device_present pcie4-port0-pwrctrl-probed pci-pwrctrl-slot 1bf0000.pcie:pcie@0
+
+assert_driver_present pci_thunder_ecam-driver-present pci_thunder_ecam
+
+assert_driver_present pci_thunder_pem-driver-present pci_thunder_pem
+
+assert_driver_present pinctrl-single-driver-present pinctrl-single
+
+assert_driver_present pm8941-pwrkey-driver-present pm8941-pwrkey
+assert_device_present pwrkey-probed pm8941-pwrkey c426000.spmi:pmic@0:pon@1300:pwrkey
+
+assert_driver_present psci-cpuidle-driver-present psci-cpuidle
+assert_device_present psci-cpuidle-probed psci-cpuidle psci-cpuidle
+
+assert_driver_present pwrseq-pcie-m2-driver-present pwrseq-pcie-m2
+assert_device_present wlan-connector-probed pwrseq-pcie-m2 wlan-connector
+
+assert_driver_present psci-cpuidle-domain-driver-present psci-cpuidle-domain
+assert_device_present psci-cpuidle-domain-probed psci-cpuidle-domain arm-psci.psci-cpuidle-domain.0
+
+assert_driver_present qcom_spmi_adc_tm5_gen3-driver-present qcom_spmi_adc_tm5_gen3
+assert_device_present adc-tm-probed qcom_spmi_adc_tm5_gen3 qcom_spmi_adc5_gen3.adc5_tm_gen3.0
+
+assert_driver_present pwrseq_emmc-driver-present pwrseq_emmc
+
+assert_driver_present pwrseq_simple-driver-present pwrseq_simple
+
+assert_driver_present q6apm-dai-driver-present q6apm-dai
+assert_device_present q6apm-dais-probed q6apm-dai 6800000.remoteproc:glink-edge:gpr:service@1:dais
+
+assert_driver_present q6apm-lpass-dais-driver-present q6apm-lpass-dais
+assert_device_present q6apm-lpass-dais-probed q6apm-lpass-dais 6800000.remoteproc:glink-edge:gpr:service@1:bedais
+
+assert_driver_present q6prm-lpass-clock-driver-present q6prm-lpass-clock
+assert_device_present q6prm-lpass-clock-controller-probed q6prm-lpass-clock 6800000.remoteproc:glink-edge:gpr:service@2:clock-controller
+
+assert_driver_present qcm2290-pinctrl-driver-present qcm2290-pinctrl
+
+assert_driver_present qcom_aoss_qmp-driver-present qcom_aoss_qmp
+assert_device_present aoss-qmp-probed qcom_aoss_qmp c300000.power-management
+
+assert_driver_present qcom_aoss_reset-driver-present qcom_aoss_reset
+
+assert_driver_present qcom_apcs_ipc-driver-present qcom_apcs_ipc
+
+assert_driver_present qcom,apss-ipq6018-clk-driver-present qcom,apss-ipq6018-clk
+
+assert_driver_present qcom-bwmon-driver-present qcom-bwmon
+assert_device_present bwmon0-probed qcom-bwmon 100c400.pmu
+assert_device_present bwmon1-probed qcom-bwmon 100d400.pmu
+assert_device_present bwmon2-probed qcom-bwmon 100e400.pmu
+
+assert_driver_present qcom_cpucp_mbox-driver-present qcom_cpucp_mbox
+assert_device_present cpucp-mailbox-probed qcom_cpucp_mbox 17610000.mailbox
+assert_device_present cpucp-mailbox1-probed qcom_cpucp_mbox 17620000.mailbox
+
+assert_driver_present qcom-ebi2-driver-present qcom-ebi2
+
+assert_driver_present qcom-edp-phy-driver-present qcom-edp-phy
+assert_device_present edp-phy-probed qcom-edp-phy faac00.phy
+
+assert_driver_present qcom-eusb2-repeater-driver-present qcom-eusb2-repeater
+assert_device_present eusb2-repeater-sid9-probed qcom-eusb2-repeater c448000.spmi:pmic@9:phy@fd00
+assert_device_present eusb2-repeater-sida-probed qcom-eusb2-repeater c448000.spmi:pmic@a:phy@fd00
+
+assert_driver_present qcom,gcc-ipq5018-driver-present qcom,gcc-ipq5018
+
+assert_driver_present qcom,gcc-ipq5210-driver-present qcom,gcc-ipq5210
+
+assert_driver_present qcom,gcc-ipq5424-driver-present qcom,gcc-ipq5424
+
+assert_driver_present qcom,gcc-ipq6018-driver-present qcom,gcc-ipq6018
+
+assert_driver_present qcom,gcc-ipq8074-driver-present qcom,gcc-ipq8074
+
+assert_driver_present qcom,gcc-ipq9574-driver-present qcom,gcc-ipq9574
+
+assert_driver_present qcom,gcc-ipq9650-driver-present qcom,gcc-ipq9650
+
+assert_driver_present qcom_geni_serial-driver-present qcom_geni_serial
+assert_device_present uart14-probed qcom_geni_serial a98000.serial
+
+assert_driver_present qcom-hfpll-driver-present qcom-hfpll
+
+assert_driver_present qcom_hwspinlock-driver-present qcom_hwspinlock
+assert_device_present tcsr-mutex-probed qcom_hwspinlock 1f40000.hwlock
+
+assert_driver_present qcom-iommu-driver-present qcom-iommu
+
+assert_driver_present qcom-iommu-ctx-driver-present qcom-iommu-ctx
+
+assert_driver_present qcom-ipcc-driver-present qcom-ipcc
+assert_device_present ipcc-probed qcom-ipcc 3e04000.mailbox
+
+assert_driver_present qcom-ipq-apss-pll-driver-present qcom-ipq-apss-pll
+
+assert_driver_present qcom-irq-combiner-driver-present qcom-irq-combiner
+
+assert_driver_present qcom-l2cache-pmu-driver-present qcom-l2cache-pmu
+
+assert_driver_present qcom-l3cache-pmu-driver-present qcom-l3cache-pmu
+
+assert_driver_present qcom-llcc-driver-present qcom-llcc
+assert_device_present llcc-probed qcom-llcc 21800000.system-cache-controller
+
+assert_driver_present qcom-m31eusb2-phy-driver-present qcom-m31eusb2-phy
+assert_device_present usb0-hsphy-probed qcom-m31eusb2-phy fd3000.phy
+assert_device_present usb1-hsphy-probed qcom-m31eusb2-phy fdd000.phy
+assert_device_present usb-mp-hsphy0-probed qcom-m31eusb2-phy fa1000.phy
+assert_device_present usb-mp-hsphy1-probed qcom-m31eusb2-phy fa2000.phy
+
+assert_driver_present qcom_mpm-driver-present qcom_mpm
+
+assert_driver_present qcom-pcie-driver-present qcom-pcie
+assert_device_present pcie3b-probed qcom-pcie 1b80000.pcie
+assert_device_present pcie4-probed qcom-pcie 1bf0000.pcie
+
+assert_driver_present qcom_pdc-driver-present qcom_pdc
+assert_device_present pdc-probed qcom_pdc b220000.interrupt-controller
+
+assert_driver_present qcom_pmic_glink-driver-present qcom_pmic_glink
+assert_device_present pmic-glink-probed qcom_pmic_glink pmic-glink
+
+assert_driver_present qcom-pon-driver-present qcom-pon
+assert_device_present pon-probed qcom-pon c426000.spmi:pmic@0:pon@1300
+
+assert_driver_present qcom_q6v5_pas-driver-present qcom_q6v5_pas
+assert_device_present remoteproc-cdsp-probed qcom_q6v5_pas 32300000.remoteproc
+assert_device_present remoteproc-adsp-probed qcom_q6v5_pas 6800000.remoteproc
+assert_device_present remoteproc-soccp-probed qcom_q6v5_pas d00000.remoteproc
+
+assert_driver_present qcom,qfprom-driver-present qcom,qfprom
+assert_device_present qfprom-probed qcom,qfprom 361c8000.efuse
+
+assert_driver_present qcom-qmp-combo-phy-driver-present qcom-qmp-combo-phy
+assert_device_present usb1-qmpphy-probed qcom-qmp-combo-phy fde000.phy
+assert_device_present usb0-qmpphy-probed qcom-qmp-combo-phy fd5000.phy
+assert_device_present usb2-qmpphy-probed qcom-qmp-combo-phy 88e1000.phy
+
+assert_driver_present qcom-qmp-pcie-phy-driver-present qcom-qmp-pcie-phy
+assert_device_present pcie4-phy-probed qcom-qmp-pcie-phy 1bf6000.phy
+
+assert_driver_present qcom-qmp-usb-phy-driver-present qcom-qmp-usb-phy
+assert_device_present usb-mp-qmpphy0-probed qcom-qmp-usb-phy fa3000.phy
+assert_device_present usb-mp-qmpphy1-probed qcom-qmp-usb-phy fa5000.phy
+
+assert_driver_present qcom_qseecom-driver-present qcom_qseecom
+assert_device_present qseecom-probed qcom_qseecom qcom_qseecom
+
+assert_driver_present qcom-rpmhpd-driver-present qcom-rpmhpd
+assert_device_present rpmhpd-probed qcom-rpmhpd 18900000.rsc:power-controller
+
+assert_driver_present qcom-rpmh-regulator-driver-present qcom-rpmh-regulator
+assert_device_present rpmh-regulators4-probed qcom-rpmh-regulator 18900000.rsc:regulators-4
+assert_device_present rpmh-regulators2-probed qcom-rpmh-regulator 18900000.rsc:regulators-2
+assert_device_present rpmh-regulators0-probed qcom-rpmh-regulator 18900000.rsc:regulators-0
+assert_device_present rpmh-regulators3-probed qcom-rpmh-regulator 18900000.rsc:regulators-3
+assert_device_present rpmh-regulators1-probed qcom-rpmh-regulator 18900000.rsc:regulators-1
+
+assert_driver_present qcom_scm-driver-present qcom_scm
+assert_device_present scm-probed qcom_scm firmware:scm
+
+assert_driver_present qcom-smd-driver-present qcom-smd
+
+assert_driver_present qcom-smem-driver-present qcom-smem
+assert_device_present smem-probed qcom-smem ffe00000.smem
+
+assert_driver_present qcom_smp2p-driver-present qcom_smp2p
+assert_device_present smp2p-soccp-probed qcom_smp2p smp2p-soccp
+assert_device_present smp2p-adsp-probed qcom_smp2p smp2p-adsp
+assert_device_present smp2p-cdsp-probed qcom_smp2p smp2p-cdsp
+
+assert_driver_present qcom-socinfo-driver-present qcom-socinfo
+assert_device_present socinfo-probed qcom-socinfo qcom-socinfo
+
+assert_driver_present qcom-soundwire-driver-present qcom-soundwire
+
+assert_driver_present qcom-spmi-gpio-driver-present qcom-spmi-gpio
+assert_device_present spmi1-pmic5-gpio-probed qcom-spmi-gpio c437000.spmi:pmic@5:gpio@8800
+assert_device_present spmi0-pmic9-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@9:gpio@8800
+assert_device_present spmi1-pmic3-gpio-probed qcom-spmi-gpio c437000.spmi:pmic@3:gpio@8800
+assert_device_present spmi0-pmic2-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@2:gpio@8800
+assert_device_present spmi0-pmic7-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@7:gpio@8800
+assert_device_present c426000.spmi:pmic@0:gpio@b800-probed qcom-spmi-gpio c426000.spmi:pmic@0:gpio@b800
+assert_device_present spmi1-pmicb-gpio-probed qcom-spmi-gpio c437000.spmi:pmic@b:gpio@8800
+assert_device_present spmi0-pmic5-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@5:gpio@8800
+assert_device_present spmi0-pmic3-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@3:gpio@8800
+assert_device_present spmi0-pmic8-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@8:gpio@8800
+assert_device_present spmi1-pmic2-gpio-probed qcom-spmi-gpio c437000.spmi:pmic@2:gpio@8800
+assert_device_present spmi0-pmic1-gpio-probed qcom-spmi-gpio c426000.spmi:pmic@1:gpio@8800
+
+assert_driver_present qcom-spmi-mpp-driver-present qcom-spmi-mpp
+
+assert_driver_present qcom,spmi-sdam-driver-present qcom,spmi-sdam
+assert_device_present sdam-probed qcom,spmi-sdam c426000.spmi:pmic@0:nvram@7100
+
+assert_driver_present qcom-qmp-pcie-multiphy-driver-present qcom-qmp-pcie-multiphy
+assert_device_present pcie3-phy-probed qcom-qmp-pcie-multiphy f00000.phy
+
+assert_driver_present qcom-spmi-adc5-gen3-driver-present qcom-spmi-adc5-gen3
+assert_device_present pmic0-adc-probed qcom-spmi-adc5-gen3 c426000.spmi:pmic@0:adc@9000
+
+assert_driver_present qcom_stats-driver-present qcom_stats
+assert_device_present stats-sram-probed qcom_stats c30f000.sram
+
+assert_driver_present qcom_tbu-driver-present qcom_tbu
+
+assert_driver_present qcomtee-driver-present qcomtee
+assert_device_present qcomtee-probed qcomtee qcomtee
+
+assert_driver_present qcom-tsens-driver-present qcom-tsens
+assert_device_present tsens0-probed qcom-tsens c230000.thermal-sensor
+assert_device_present tsens1-probed qcom-tsens c233000.thermal-sensor
+assert_device_present tsens2-probed qcom-tsens c22c000.thermal-sensor
+assert_device_present tsens3-probed qcom-tsens c22f000.thermal-sensor
+assert_device_present tsens4-probed qcom-tsens c231000.thermal-sensor
+assert_device_present tsens5-probed qcom-tsens c22d000.thermal-sensor
+assert_device_present tsens6-probed qcom-tsens c232000.thermal-sensor
+assert_device_present tsens7-probed qcom-tsens c22e000.thermal-sensor
+
+assert_driver_present qcom_spel-driver-present qcom_spel
+assert_device_present spel-probed qcom_spel ef3b000.power-limits
+
+assert_driver_present qcom_wdt-driver-present qcom_wdt
+assert_device_present watchdog-probed qcom_wdt 17600000.watchdog
+
+assert_driver_present qcs404-pinctrl-driver-present qcs404-pinctrl
+
+assert_driver_present qcs615-tlmm-driver-present qcs615-tlmm
+
+assert_driver_present qcs8300-tlmm-driver-present qcs8300-tlmm
+
+assert_driver_present qdf2xxx-pinctrl-driver-present qdf2xxx-pinctrl
+
+assert_driver_present qdu1000-tlmm-driver-present qdu1000-tlmm
+
+assert_driver_present qnoc-eliza-driver-present qnoc-eliza
+
+assert_driver_present qnoc-glymur-driver-present qnoc-glymur
+assert_device_present clk-virt-interconnect-probed qnoc-glymur interconnect-0
+assert_device_present llcc-interconnect-probed qnoc-glymur 1f300000.interconnect
+assert_device_present cnoc-main-interconnect-probed qnoc-glymur 1500000.interconnect
+assert_device_present pcie-center-interconnect-probed qnoc-glymur 16d0000.interconnect
+assert_device_present aggre3-interconnect-probed qnoc-glymur 2000000.interconnect
+assert_device_present system-interconnect-probed qnoc-glymur 1680000.interconnect
+assert_device_present mc-virt-interconnect-probed qnoc-glymur interconnect-1
+assert_device_present lpass-lpicx-interconnect-probed qnoc-glymur 7420000.interconnect
+assert_device_present cnoc-cfg-interconnect-probed qnoc-glymur 1600000.interconnect
+assert_device_present pcie-west-slv-interconnect-probed qnoc-glymur 1920000.interconnect
+assert_device_present lpass-lpiaon-interconnect-probed qnoc-glymur 7400000.interconnect
+assert_device_present pcie-east-slv-interconnect-probed qnoc-glymur 1900000.interconnect
+assert_device_present mm-nsp-interconnect-probed qnoc-glymur 1d600000.interconnect
+assert_device_present aggre1-interconnect-probed qnoc-glymur 16e0000.interconnect
+assert_device_present pcie-south-interconnect-probed qnoc-glymur 16c0000.interconnect
+assert_device_present mmss-interconnect-probed qnoc-glymur 1780000.interconnect
+assert_device_present lpass-ag-interconnect-probed qnoc-glymur 7e40000.interconnect
+assert_device_present pcie-north-interconnect-probed qnoc-glymur 1740000.interconnect
+assert_device_present usb-south-interconnect-probed qnoc-glymur 1720000.interconnect
+assert_device_present usb-center-interconnect-probed qnoc-glymur 1700000.interconnect
+assert_device_present nsp-interconnect-probed qnoc-glymur 320c0000.interconnect
+
+assert_driver_present qnoc-kaanapali-driver-present qnoc-kaanapali
+
+assert_driver_present qnoc-milos-driver-present qnoc-milos
+
+assert_driver_present qnoc-qcs615-driver-present qnoc-qcs615
+
+assert_driver_present qnoc-qcs8300-driver-present qnoc-qcs8300
+
+assert_driver_present qnoc-qdu1000-driver-present qnoc-qdu1000
+
+assert_driver_present qnoc-sa8775p-driver-present qnoc-sa8775p
+
+assert_driver_present qnoc-sc7280-driver-present qnoc-sc7280
+
+assert_driver_present qnoc-sdm845-driver-present qnoc-sdm845
+
+assert_driver_present qnoc-sdx75-driver-present qnoc-sdx75
+
+assert_driver_present qnoc-sm6350-driver-present qnoc-sm6350
+
+assert_driver_present qnoc-sm8150-driver-present qnoc-sm8150
+
+assert_driver_present qnoc-sm8250-driver-present qnoc-sm8250
+
+assert_driver_present qnoc-sm8350-driver-present qnoc-sm8350
+
+assert_driver_present qnoc-sm8450-driver-present qnoc-sm8450
+
+assert_driver_present qnoc-sm8550-driver-present qnoc-sm8550
+
+assert_driver_present qnoc-sm8650-driver-present qnoc-sm8650
+
+assert_driver_present qnoc-sm8750-driver-present qnoc-sm8750
+
+assert_driver_present qnoc-x1e80100-driver-present qnoc-x1e80100
+
+assert_driver_present rcpm-driver-present rcpm
+
+assert_driver_present reg-fixed-voltage-driver-present reg-fixed-voltage
+assert_device_present regulator-misc-3p3-probed reg-fixed-voltage regulator-misc-3p3
+assert_device_present regulator-wcn-3p3-probed reg-fixed-voltage regulator-wcn-3p3
+assert_device_present regulator-nvme-probed reg-fixed-voltage regulator-nvme
+assert_device_present regulator-edp-probed reg-fixed-voltage regulator-edp
+
+assert_driver_present rk808-clkout-driver-present rk808-clkout
+
+assert_driver_present rpmh-driver-present rpmh
+assert_device_present rpmh-probed rpmh 18900000.rsc
+
+assert_driver_present rproc-virtio-driver-present rproc-virtio
+
+assert_driver_present rtc-pm8xxx-driver-present rtc-pm8xxx
+assert_device_present c426000.spmi:pmic@0:rtc@6100-probed rtc-pm8xxx c426000.spmi:pmic@0:rtc@6100
+
+assert_driver_present sa8775p-gcc-driver-present sa8775p-gcc
+
+assert_driver_present sa8775p-tlmm-driver-present sa8775p-tlmm
+
+assert_driver_present sbsa-uart-driver-present sbsa-uart
+
+assert_driver_present sc7180-pinctrl-driver-present sc7180-pinctrl
+
+assert_driver_present sc7280-pinctrl-driver-present sc7280-pinctrl
+
+assert_driver_present sc8180x-pinctrl-driver-present sc8180x-pinctrl
+
+assert_driver_present sc8280xp-tlmm-driver-present sc8280xp-tlmm
+
+assert_driver_present scmi_mailbox_transport-driver-present scmi_mailbox_transport
+assert_device_present scmi-probed scmi_mailbox_transport firmware:scmi
+assert_device_present scmi1-probed scmi_mailbox_transport firmware:scmi-1
+
+assert_driver_present scmi_smc_transport-driver-present scmi_smc_transport
+
+assert_driver_present sdei-driver-present sdei
+
+assert_driver_present sdm660-pinctrl-driver-present sdm660-pinctrl
+
+assert_driver_present sdm670-pinctrl-driver-present sdm670-pinctrl
+
+assert_driver_present sdm845-pinctrl-driver-present sdm845-pinctrl
+
+assert_driver_present sdx75-tlmm-driver-present sdx75-tlmm
+
+assert_driver_present serial8250-driver-present serial8250
+assert_device_present serial8250-probed serial8250 serial8250
+
+assert_driver_present shikra-tlmm-driver-present shikra-tlmm
+
+assert_driver_present simple-bridge-driver-present simple-bridge
+assert_device_present hdmi-bridge-probed simple-bridge hdmi-bridge
+
+assert_driver_present simple-pm-bus-driver-present simple-pm-bus
+assert_device_present soc@0-probed simple-pm-bus soc@0
+
+assert_driver_present simple-reset-driver-present simple-reset
+
+assert_driver_present sm4450-tlmm-driver-present sm4450-tlmm
+
+assert_driver_present sm6125-tlmm-driver-present sm6125-tlmm
+
+assert_driver_present sm6350-tlmm-driver-present sm6350-tlmm
+
+assert_driver_present sm6375-tlmm-driver-present sm6375-tlmm
+
+assert_driver_present sm7150-tlmm-driver-present sm7150-tlmm
+
+assert_driver_present sm8150-pinctrl-driver-present sm8150-pinctrl
+
+assert_driver_present sm8350-gcc-driver-present sm8350-gcc
+
+assert_driver_present sm8350-tlmm-driver-present sm8350-tlmm
+
+assert_driver_present sm8450-tlmm-driver-present sm8450-tlmm
+
+assert_driver_present sm8550-tlmm-driver-present sm8550-tlmm
+
+assert_driver_present sm8650-tlmm-driver-present sm8650-tlmm
+
+assert_driver_present sm8750-tlmm-driver-present sm8750-tlmm
+
+assert_driver_present snd-x1e80100-driver-present snd-x1e80100
+
+assert_driver_present soc-audio-driver-present soc-audio
+
+assert_driver_present spmi_pmic_arb-driver-present spmi_pmic_arb
+assert_device_present spmi-arbiter-probed spmi_pmic_arb c400000.arbiter
+
+assert_driver_present spmi-temp-alarm-driver-present spmi-temp-alarm
+assert_device_present spmi0-pmic2-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@2:temp-alarm@a00
+assert_device_present spmi0-pmic7-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@7:temp-alarm@a00
+assert_device_present spmi1-pmic5-temp-alarm-probed spmi-temp-alarm c437000.spmi:pmic@5:temp-alarm@a00
+assert_device_present spmi0-pmic1-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@1:temp-alarm@a00
+assert_device_present spmi0-pmic5-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@5:temp-alarm@a00
+assert_device_present spmi1-pmic3-temp-alarm-probed spmi-temp-alarm c437000.spmi:pmic@3:temp-alarm@a00
+assert_device_present spmi1-pmicb-temp-alarm-probed spmi-temp-alarm c437000.spmi:pmic@b:temp-alarm@a00
+assert_device_present spmi0-pmic9-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@9:temp-alarm@a00
+assert_device_present spmi1-pmic2-temp-alarm-probed spmi-temp-alarm c437000.spmi:pmic@2:temp-alarm@a00
+assert_device_present spmi0-pmic3-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@3:temp-alarm@a00
+assert_device_present spmi0-pmic8-temp-alarm-probed spmi-temp-alarm c426000.spmi:pmic@8:temp-alarm@a00
+
+assert_driver_present sram-driver-present sram
+assert_device_present sram-probed sram 81e08600.sram
+assert_device_present imem-probed sram 14680000.sram
+assert_device_present sram1-probed sram 18b4e000.sram
+
+assert_driver_present syscon-poweroff-driver-present syscon-poweroff
+
+assert_driver_present syscon-reboot-driver-present syscon-reboot
+
+assert_driver_present tcsrcc-glymur-driver-present tcsrcc-glymur
+assert_device_present tcsrcc-clock-controller-probed tcsrcc-glymur 1fd5000.clock-controller
+
+assert_driver_present tcsr_cc-sm8550-driver-present tcsr_cc-sm8550
+
+assert_driver_present tcsr_cc-sm8650-driver-present tcsr_cc-sm8650
+
+assert_driver_present va_macro-driver-present va_macro
+
+assert_driver_present vexpress-osc-driver-present vexpress-osc
+
+assert_driver_present vexpress-syscfg-driver-present vexpress-syscfg
+
+assert_driver_present vexpress-sysreg-driver-present vexpress-sysreg
+
+assert_driver_present videocc-glymur-driver-present videocc-glymur
+assert_device_present videocc-clock-controller-probed videocc-glymur aaf0000.clock-controller
+
+assert_driver_present vmclock-driver-present vmclock
+
+assert_driver_present wsa_macro-driver-present wsa_macro
+
+assert_driver_present xgene-gpio-driver-present xgene-gpio
+
+assert_driver_present xgene-msi-driver-present xgene-msi
+
+assert_driver_present xgene-pcie-driver-present xgene-pcie
+
+assert_driver_present xgene-reboot-driver-present xgene-reboot
+
+assert_driver_present xhci-hcd-driver-present xhci-hcd
+assert_device_present xhci2-probed xhci-hcd xhci-hcd.2.auto
+assert_device_present xhci6-probed xhci-hcd xhci-hcd.6.auto
+
+assert_driver_present xuartps-driver-present xuartps
+
+assert_driver_present qcom,apr-driver-present qcom,apr
+assert_device_present adsp-apr-probed qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1
+
+assert_driver_present qcom,fastrpc-driver-present qcom,fastrpc
+assert_device_present adsp-fastrpc-probed qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+assert_device_present cdsp-fastrpc-probed qcom,fastrpc 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+
+assert_driver_present qcom_glink_ssr-driver-present qcom_glink_ssr
+assert_device_present adsp-glink-ssr-probed qcom_glink_ssr 6800000.remoteproc:glink-edge.glink_ssr.-1.-1
+assert_device_present soccp-glink-ssr-probed qcom_glink_ssr d00000.remoteproc:glink-edge.glink_ssr.-1.-1
+
+assert_driver_present qcom_pmic_glink_rpmsg-driver-present qcom_pmic_glink_rpmsg
+assert_device_present soccp-pmic-rtr-probed qcom_pmic_glink_rpmsg d00000.remoteproc:glink-edge.PMIC_RTR_SOCCP_APPS.-1.-1
+
+assert_driver_present qcom_smd_qrtr-driver-present qcom_smd_qrtr
+assert_device_present adsp-ipcrouter-probed qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1
+assert_device_present cdsp-ipcrouter-probed qcom_smd_qrtr 32300000.remoteproc:glink-edge.IPCRTR.-1.-1
+assert_device_present soccp-ipcrouter-probed qcom_smd_qrtr d00000.remoteproc:glink-edge.IPCRTR.-1.-1
+
+assert_driver_present qcom_sysmon-driver-present qcom_sysmon
+
+assert_driver_present scmi-clocks-driver-present scmi-clocks
+
+assert_driver_present scmi-imx-bbm-key-driver-present scmi-imx-bbm-key
+
+assert_driver_present scmi-imx-bbm-rtc-driver-present scmi-imx-bbm-rtc
+
+assert_driver_present scmi-perf-domain-driver-present scmi-perf-domain
+assert_device_present scmi-perf-domain-probed scmi-perf-domain scmi_dev.3
+
+assert_driver_present scmi-power-domain-driver-present scmi-power-domain
+
+assert_driver_present scmi-reset-driver-present scmi-reset
+
+assert_driver_present ctrl-driver-present ctrl
+assert_device_present serial8250-ctrl-probed ctrl serial8250:0
+assert_device_present uart14-ctrl-probed ctrl a98000.serial:0
+
+assert_driver_present port-driver-present port
+assert_device_present serial8250-port3-probed port serial8250:0.3
+assert_device_present serial8250-port1-probed port serial8250:0.1
+assert_device_present uart14-port-probed port a98000.serial:0.0
+assert_device_present serial8250-port2-probed port serial8250:0.2
+assert_device_present serial8250-port0-probed port serial8250:0.0
+
+assert_driver_present hci-ti-driver-present hci-ti
+
+assert_driver_present hci_uart_bcm-driver-present hci_uart_bcm
+
+assert_driver_present hci_uart_mrvl-driver-present hci_uart_mrvl
+
+assert_driver_present hci_uart_qca-driver-present hci_uart_qca
+assert_device_present bluetooth-probed hci_uart_qca serial0-0
+
+assert_driver_present atkbd-driver-present atkbd
+
+assert_driver_present psmouse-driver-present psmouse
+
+assert_driver_present pmic-spmi-driver-present pmic-spmi
+assert_device_present spmi0-pmic03-probed pmic-spmi 0-03
+assert_device_present spmi2-pmic09-probed pmic-spmi 2-09
+assert_device_present spmi0-pmic01-probed pmic-spmi 0-01
+assert_device_present spmi1-pmic0b-probed pmic-spmi 1-0b
+assert_device_present spmi1-pmic02-probed pmic-spmi 1-02
+assert_device_present spmi0-pmic08-probed pmic-spmi 0-08
+assert_device_present spmi2-pmic0a-probed pmic-spmi 2-0a
+assert_device_present spmi0-pmic02-probed pmic-spmi 0-02
+assert_device_present spmi1-pmic05-probed pmic-spmi 1-05
+assert_device_present spmi0-pmic00-probed pmic-spmi 0-00
+assert_device_present spmi1-pmic03-probed pmic-spmi 1-03
+assert_device_present spmi0-pmic09-probed pmic-spmi 0-09
+assert_device_present spmi0-pmic07-probed pmic-spmi 0-07
+assert_device_present spmi0-pmic05-probed pmic-spmi 0-05
+
+assert_driver_present hub-driver-present hub
+assert_device_present usb3-root-hub-interface-probed hub 3-0:1.0
+assert_device_present usb1-root-hub-interface-probed hub 1-0:1.0
+assert_device_present usb2-root-hub-interface-probed hub 2-0:1.0
+assert_device_present usb4-root-hub-interface-probed hub 4-0:1.0
+
+assert_driver_present usb-driver-present usb
+assert_device_present usb3-probed usb usb3
+assert_device_present usb1-probed usb usb1
+assert_device_present usb2-probed usb usb2
+assert_device_present usb4-probed usb usb4
+
+assert_driver_present usbfs-driver-present usbfs
+
+assert_driver_present usbhid-driver-present usbhid
